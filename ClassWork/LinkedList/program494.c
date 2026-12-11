@@ -1,0 +1,111 @@
+#include <stdio.h>
+#include <stdlib.h>
+// LinkedList functions
+
+#pragma pack(1)
+typedef struct node
+{
+  int data;
+  struct node *next;
+} NODE, *PNODE, **PPNODE;
+
+// typedef struct node NODE;
+// typedef struct node *PNODE;
+// typedef struct node **PPNODE;
+
+void InsertFirst(PPNODE first, int iNo)
+{
+  PNODE newn = NULL;
+
+  newn = (PNODE)malloc(sizeof(NODE));
+
+  newn->data = iNo;
+  newn->next = NULL;
+
+  if (*first == NULL) // if LL is empty
+  {
+    *first = newn;
+  }
+  else // if LL contains atleast one node
+  {
+    newn->next = *first;
+    *first = newn;
+  }
+}
+
+void InsertLast(PPNODE first, int iNo)
+{
+  PNODE newn = NULL;
+  PNODE temp = NULL;
+
+  newn = (PNODE)malloc(sizeof(NODE));
+
+  newn->data = iNo;
+  newn->next = NULL;
+
+  if (*first == NULL) // if LL is empty
+  {
+    *first = newn;
+  }
+  else // if LL contains atleast one node
+  {
+    temp = *first;             // pahilya node chi value i.e head
+    while (temp->next != NULL) // temp traverse kartoy jovar temp chya next madhe null yet nahi
+    {
+      temp = temp->next;
+    }
+
+    temp->next = newn;
+  }
+}
+
+void Display(PNODE first)
+{
+  printf("Elements of the linkedlist are : \n");
+
+  while (first != NULL)
+  {
+    printf("| %d | -> ", first->data);
+    first = first->next;
+  }
+  printf("NULL\n");
+}
+
+int Count(PNODE first)
+{
+  int iCount = 0;
+
+  while (first != NULL)
+  {
+    iCount++;
+    first = first->next;
+  }
+
+  return iCount;
+}
+
+int main()
+{
+  PNODE head = NULL;
+  int iRet = 0;
+
+  InsertFirst(&head, 51);
+  InsertFirst(&head, 21);
+  InsertFirst(&head, 11);
+
+  Display(head); // 11 21 51
+
+  iRet = Count(head);
+  printf("Number of nodes are : %d\n", iRet);
+
+  InsertLast(&head, 101);
+  InsertLast(&head, 111);
+  InsertLast(&head, 121);
+
+  Display(head); // 11 21 51 101 111 121
+
+  iRet = Count(head);
+  printf("Number of nodes are : %d\n", iRet); // 6
+
+  return EXIT_SUCCESS;
+}
