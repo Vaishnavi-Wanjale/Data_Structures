@@ -34,5 +34,7 @@ int main()
   printf("%d\n", temp->data);
   temp = temp->next;
 
+  // printf("%p\n", (void *)temp); 
+
   return EXIT_SUCCESS;
 }
